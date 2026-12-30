@@ -1,10 +1,8 @@
 class Solution:
-    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        anagram_map = defaultdict(list)
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        ans = defaultdict(list)
+        for s in strs:
+            key = "".join(sorted(s))
+            ans[key].append(s)
 
-        for word in strs:
-            sorted_word = ''.join(sorted(word))
-            anagram_map[sorted_word].append(word)
-        return list(anagram_map.values())
-# TC:O(NK log K)
-# SC:O(N K) 
+        return list(ans.values())
