@@ -1,16 +1,17 @@
-class Solution: ##bucket sort
-    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        count ={}
-        freq = [[] for i in range(len(nums)+1)]
-##creating a bucket
-
+import heapq
+class Solution:
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        seen = {}
         for n in nums:
-            count[n] = 1+count.get(n,0)
-        for n,c in count.items():
-            freq[c].append(n)
-        res = []
-        for i in range(len(freq)-1, 0 ,-1):
-            for n in freq[i]:
-                res.append(n)
-                if len(res) == k:
-                    return res
+            if n in seen:
+                seen[n]+=1
+            else:
+                seen[n] = 1
+        heap = []
+
+        for s in seen:
+            heapq.heappush(heap,(seen[s],s))
+            if len(heap) > k:
+                heapq.heappop(heap)
+
+        return [s for f,s in heap]
